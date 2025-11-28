@@ -3,7 +3,7 @@ import os
 from typing import Any
 
 from cohere import AsyncClientV2
-from cohere.types import ChatMessages, ChatResponse
+from cohere.types import ChatMessages, NonStreamedChatResponse as ChatResponse
 
 from mcp_goodnews.newsapi import Article
 

@@ -34,5 +34,17 @@ async def fetch_list_of_goodnews(
     return goodnews  # type: ignore[no-any-return]
 
 
+def main():
+    import sys
+    if "--transport" in sys.argv:
+        transport_idx = sys.argv.index("--transport")
+        if transport_idx + 1 < len(sys.argv):
+            transport = sys.argv[transport_idx + 1]
+            mcp.run(transport=transport)
+        else:
+            mcp.run(transport="stdio")
+    else:
+        mcp.run(transport="stdio")
+
 if __name__ == "__main__":
-    mcp.run(transport="stdio")  # pragma: no cover
+    main()  # pragma: no cover

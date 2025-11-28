@@ -20,7 +20,7 @@ dev = [
 ]
 
 [project]
-name = "mcp-goodnews"
+name = "iflow-mcp_mcp-goodnews"
 version = "0.1.0"
 description = "An MCP application that delivers curated positive and uplifting news stories."
 readme = "README.md"
@@ -34,3 +34,9 @@ dependencies = [
   "mcp[cli]>=1.4.1",
   "pydantic>=2.10.6"
 ]
+
+[project.scripts]
+mcp-goodnews = "mcp_goodnews.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_goodnews"]
